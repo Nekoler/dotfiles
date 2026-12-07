@@ -10,12 +10,25 @@ vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.tabstop = 4
 vim.opt.wrap = false
-vim.keymap.set('n', 'w', ':w<CR>', { noremap = true })
-vim.keymap.set('n', 'q', ':q<CR>', { noremap = true })
+
+vim.keymap.set('n', '<C-q>', ':q<CR>')
+vim.keymap.set('n', 'q', ':q<CR>')
+vim.keymap.set('n', 'w', ':w<CR>')
 
 vim.api.nvim_create_autocmd('FileType', {
     pattern = { 'sh' },
     callback = function(argv)
         vim.opt.expandtab = false
+    end
+})
+
+local MAX_SIZE = 10 * 1024 * 1024
+vim.api.nvim_create_autocmd('BufReadPre', {
+    callback = function(argv)
+        local stat = vim.uv.fs_stat(argv.file)
+        if stat.size > MAX_SIZE then
+            vim.fn.confirm('Too Large File', '&Quit')
+            vim.cmd('q')
+        end
     end
 })
