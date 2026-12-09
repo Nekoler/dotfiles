@@ -55,20 +55,20 @@ button:hover label {
 	font-weight: bold;
 }
 
-#taskbar button.active {
-	background: rgba(255, 255, 255, 0.5);
-}
-
 #workspaces button.active label {
+	background: yellowgreen;
 	color: black;
 }
 
-#workspaces button.active {
-	background: yellowgreen;
+#workspaces button:hover label {
+	background: white;
 }
 
-#taskbar button:hover,
-#workspaces button:hover {
+#workspaces .taskbar-window.active {
+	background: rgba(255, 255, 255, 0.5);
+}
+
+#workspaces .taskbar-window:hover {
 	background: white;
 }
 

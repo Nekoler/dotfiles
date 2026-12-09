@@ -8,35 +8,39 @@
         "format": "{icon}{capacity:0>2}%",
         "format-icons": {
             "charging": [
-                "󰢜",
-                "󰂆",
-                "󰂇",
-                "󰂈",
-                "󰢝",
-                "󰂉",
-                "󰢞",
-                "󰂊",
-                "󰂋",
-                "󰂅"
+                "󱐋"
             ],
             "default": [
-                "󰠈",
-                "󰠉",
-                "󰠊",
-                "󰠋",
-                "󰠌",
-                "󰠍",
-                "󰠎",
-                "󰠏",
-                "󰠐",
-                "󰠇"
-            ]
-        },
-        "format-plugged": "󱐥{capacity:0>2}%"
+                "󰁺",
+                "󰁻",
+                "󰁼",
+                "󰁽",
+                "󰁾",
+                "󰁿",
+                "󰂀",
+                "󰂁",
+                "󰂂",
+                "󰁹"
+            ],
+            "plugged": "󱐥"
+        }
     },
     "bluetooth": {
         "format-connected": "󰂱",
+        "format-connected-battery": "{icon}",
         "format-disabled": "󰂲",
+        "format-icons": [
+            "󰤾",
+            "󰤿",
+            "󰥀",
+            "󰥁",
+            "󰥂",
+            "󰥃",
+            "󰥄",
+            "󰥅",
+            "󰥆",
+            "󰥈"
+        ],
         "format-off": "󰂲",
         "format-on": "󰂯",
         "on-click-middle": "exec kitty --single-instance -e bluetui",
@@ -62,17 +66,23 @@
         "locale": "C",
         "tooltip-format": "{calendar}"
     },
-    "ext/workspaces": {
-        "on-click": "activate"
-    },
     "hyprland/window": {
         "icon": true,
         "icon-size": 30
     },
+    "hyprland/workspaces": {
+        "format": "{name}{windows}",
+        "format-window-separator": "",
+        "workspace-taskbar": {
+            "enable": true,
+            "icon-size": 30,
+            "on-click-window": "exec hyprctl dispatch \"hl.dsp.focus({window='address:{address}'})\"",
+            "update-active-window": true
+        }
+    },
     "mode": "dock",
     "modules-center": [
-        "ext/workspaces",
-        "wlr/taskbar"
+        "hyprland/workspaces"
     ],
     "modules-left": [
         "clock",
@@ -100,6 +110,7 @@
         },
         "format-linked": "",
         "format-wifi": "{bandwidthUpBytes:>}\n{bandwidthDownBytes:>}",
+        "interval": 2,
         "on-click-middle": "exec kitty --single-instance -e nmtui",
         "tooltip-format-disabled": "Disabled",
         "tooltip-format-disconnected": "Disconnected",
@@ -115,12 +126,5 @@
         "on-click-middle": "exec swayosd-client --output-volume=mute-toggle",
         "on-scroll-down": "exec swayosd-client --output-volume=-1",
         "on-scroll-up": "exec swayosd-client --output-volume=+1"
-    },
-    "wlr/taskbar": {
-        "format": "{icon}",
-        "icon-size": 30,
-        "on-click": "activate",
-        "on-click-right": "maximize",
-        "tooltip-format": "{title}"
     }
 }
