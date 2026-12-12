@@ -1,16 +1,28 @@
 {
     "backlight": {
-        "format": "{percent:0>2}%",
+        "format": "{icon}{percent:0>2}%",
+        "format-icons": [
+            "󰛩",
+            "󱩎",
+            "󱩏",
+            "󱩐",
+            "󱩑",
+            "󱩒",
+            "󱩓",
+            "󱩔",
+            "󱩕",
+            "󱩖",
+            "󰛨"
+        ],
         "on-scroll-down": "exec swayosd-client --brightness=-1",
         "on-scroll-up": "exec swayosd-client --brightness=+1"
     },
     "battery": {
         "format": "{icon}{capacity:0>2}%",
         "format-icons": {
-            "charging": [
-                "󱐋"
-            ],
-            "default": [
+            "charging": "󰠠",
+            "discharging": [
+                "󰂎",
                 "󰁺",
                 "󰁻",
                 "󰁼",
@@ -76,7 +88,7 @@
         "workspace-taskbar": {
             "enable": true,
             "icon-size": 30,
-            "on-click-window": "exec hyprctl dispatch \"hl.dsp.focus({window='address:{address}'})\"",
+            "on-click-window": "exec hyprctl dispatch \"hl.dsp.focus({ window = 'address:{address}' })\"",
             "update-active-window": true
         }
     },

@@ -19,10 +19,6 @@ tooltip label {
 	font-size: 14px;
 }
 
-button:hover label {
-	color: black;
-}
-
 .modules-left .module {
 	padding: 0em 0.3em 0em 0em;
 }
@@ -62,6 +58,7 @@ button:hover label {
 
 #workspaces button:hover label {
 	background: white;
+	color: black;
 }
 
 #workspaces .taskbar-window.active {
@@ -77,5 +74,5 @@ button:hover label {
 }
 
 #tray menu>:hover {
-	background: gray;
+	background: dimgray;
 }
